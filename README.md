@@ -120,9 +120,10 @@ build/rbc_midi_pico.uf2
    ```
    build/rbc_midi_pico.uf2
    to RP2040 mass storage
+    ```
 
-   > **Note (Windows Compatibility Fix):** Updated USB descriptors in `usb_descriptors.c` (added `ITF_NUM_MIDI_STREAMING` interface count and IAD composite device
+> **Note (Windows Compatibility Fix):** Updated USB descriptors in `usb_descriptors.c` (added `ITF_NUM_MIDI_STREAMING` interface count and IAD composite device
 >  class `0xEF/0x02/0x01`, changed PID to `0x4002`) so that Windows automatically recognizes the device as a standard USB MIDI + CDC composite device without
 >  manual driver installation.
-   ```
+
 
