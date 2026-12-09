@@ -7,9 +7,7 @@ A compact MIDI control console designed for piHPSDR and Radioberry, based on RP2
 
 <img width="902" height="631" alt="Zrzut ekranu z 2026-03-31 12-15-01" src="https://github.com/user-attachments/assets/a1cf056e-2424-40a3-be8c-c5088af72df3" />
 
-> **Note (Windows Compatibility Fix):** Updated USB descriptors in `usb_descriptors.c` (added `ITF_NUM_MIDI_STREAMING` interface count and IAD composite device
->  class `0xEF/0x02/0x01`, changed PID to `0x4002`) so that Windows automatically recognizes the device as a standard USB MIDI + CDC composite device without
->  manual driver installation.
+
 
 ## Features
 - 16-button matrix keypad (4x4)
@@ -121,5 +119,11 @@ build/rbc_midi_pico.uf2
 2. Copy file:
    ```
    build/rbc_midi_pico.uf2
+
+
+
+> **Note (Windows Compatibility Fix):** Updated USB descriptors in `usb_descriptors.c` (added `ITF_NUM_MIDI_STREAMING` interface count and IAD composite device
+>  class `0xEF/0x02/0x01`, changed PID to `0x4002`) so that Windows automatically recognizes the device as a standard USB MIDI + CDC composite device without
+>  manual driver installation.
    ```
    to RP2040 mass storage
