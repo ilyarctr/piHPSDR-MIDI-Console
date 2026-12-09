@@ -1,13 +1,14 @@
 #include "tusb.h"
 
 #define USB_VID   0xCafe
-#define USB_PID   0x4001
+#define USB_PID   0x4002
 #define USB_BCD   0x0100
 
 enum {
   ITF_NUM_CDC = 0,
   ITF_NUM_CDC_DATA,
   ITF_NUM_MIDI,
+  ITF_NUM_MIDI_STREAMING,
   ITF_NUM_TOTAL
 };
 
@@ -22,9 +23,9 @@ tusb_desc_device_t const desc_device = {
   .bLength            = sizeof(tusb_desc_device_t),
   .bDescriptorType    = TUSB_DESC_DEVICE,
   .bcdUSB             = 0x0200,
-  .bDeviceClass       = 0x00,
-  .bDeviceSubClass    = 0x00,
-  .bDeviceProtocol    = 0x00,
+  .bDeviceClass       = TUSB_CLASS_MISC,
+  .bDeviceSubClass    = MISC_SUBCLASS_COMMON,
+  .bDeviceProtocol    = MISC_PROTOCOL_IAD,
   .bMaxPacketSize0    = CFG_TUD_ENDPOINT0_SIZE,
   .idVendor           = USB_VID,
   .idProduct          = USB_PID,
@@ -68,8 +69,8 @@ static const char* string_desc_arr[] = {
   "RBC",                         // 1
   "RBC MIDI Console",            // 2
   "0001",                        // 3
-  "RBC CDC",                     // 4 (CDC interface string)
-  "RBC MIDI",                    // 5 (MIDI interface string)
+  "RBC CDC",                     // 4
+  "RBC MIDI",                    // 5
 };
 
 static uint16_t _desc_str[32];
